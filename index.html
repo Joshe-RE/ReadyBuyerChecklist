@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Eligibility Checklist | Josefina Steht | JB Goodwin Realtors</title>
+  <meta name="description" content="Your step-by-step mortgage eligibility checklist — Conventional, FHA & VA loans. Powered by Josefina Steht, REALTOR® with JB Goodwin Realtors, Central Texas." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #F4F6F9; min-height: 100vh; padding-bottom: 48px; }
+    a { color: inherit; }
+
+    /* ── HEADER ── */
+    #app-header {
+      background: #0A2342;
+      padding: 28px 24px 22px;
+      text-align: center;
+    }
+    .header-eyebrow {
+      color: #C9A84C; font-weight: 900; font-size: 11px;
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .header-title {
+      color: white; font-size: 26px; font-weight: 800; line-height: 1.2; margin-bottom: 8px;
+    }
+    .header-sub {
+      color: rgba(255,255,255,0.65); font-size: 13px; line-height: 1.5;
+    }
+    .progress-wrap {
+      background: rgba(255,255,255,0.1); border-radius: 12px;
+      padding: 12px 18px; max-width: 480px; margin: 16px auto 0;
+    }
+    .progress-label {
+      display: flex; justify-content: space-between;
+      color: rgba(255,255,255,0.8); font-size: 12px; margin-bottom: 6px;
+    }
+    .progress-label span:last-child { color: #C9A84C; font-weight: 700; }
+    .progress-track {
+      background: rgba(255,255,255,0.2); border-radius: 99px; height: 10px; overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%; background: linear-gradient(90deg, #C9A84C, #E8C76A);
+      border-radius: 99px; transition: width 0.4s ease; width: 0%;
+    }
+
+    /* ── TABS ── */
+    #tab-bar {
+      display: flex; gap: 6px; padding: 14px 16px 0;
+      overflow-x: auto; background: white;
+      border-bottom: 2px solid #E8E8E8; align-items: flex-end;
+    }
+    .tab-btn {
+      padding: 8px 16px; border-radius: 8px 8px 0 0;
+      border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-weight: 600; font-size: 13px;
+      background: transparent; color: #666;
+      white-space: nowrap; transition: all 0.2s; font-family: inherit;
+    }
+    .tab-btn.active {
+      background: #0A2342; color: white; border-bottom: 3px solid #C9A84C;
+    }
+    .reset-btn {
+      margin-left: auto; padding: 8px 14px; border-radius: 8px;
+      border: 1px solid #DDD; background: white; color: #B22222;
+      cursor: pointer; font-size: 12px; font-weight: 600;
+      white-space: nowrap; font-family: inherit; align-self: center;
+    }
+
+    /* ── MAIN CONTENT ── */
+    #content { max-width: 720px; margin: 24px auto 0; padding: 0 14px; }
+
+    /* ── LOAN CARDS ── */
+    #loan-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin-bottom: 24px;
+    }
+    .loan-card {
+      border-radius: 10px; padding: 12px 14px; color: white;
+    }
+    .loan-card-label { font-weight: 800; font-size: 13px; }
+    .loan-card-min { font-size: 11px; opacity: 0.85; margin-top: 4px; }
+    .loan-card-down { font-size: 12px; margin-top: 2px; color: #C9A84C; font-weight: 700; }
+
+    /* ── SECTION CARD ── */
+    .section-card {
+      border: 2px solid #E0E0E0; border-radius: 14px;
+      overflow: hidden; margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: border-color 0.3s;
+    }
+    .section-card.complete { border-color: var(--accent); }
+    .section-header {
+      padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+    }
+    .section-icon { font-size: 26px; }
+    .section-info { flex: 1; }
+    .section-label { color: white; font-weight: 800; font-size: 17px; letter-spacing: 0.3px; }
+    .section-desc { color: rgba(255,255,255,0.75); font-size: 12px; margin-top: 2px; }
+    .section-done-badge {
+      color: white; border-radius: 20px;
+      padding: 4px 12px; font-weight: 700; font-size: 12px; display: none;
+    }
+    .section-card.complete .section-done-badge { display: block; }
+    .section-progress { padding: 14px 16px; }
+    .sec-prog-label {
+      display: flex; justify-content: space-between; font-size: 11px;
+      color: #666; margin-bottom: 3px;
+    }
+    .sec-prog-label span:last-child { font-weight: 700; }
+    .sec-prog-track {
+      background: #E0E0E0; border-radius: 99px; height: 8px; overflow: hidden;
+    }
+    .sec-prog-bar { height: 100%; border-radius: 99px; transition: width 0.4s ease; width: 0%; }
+    .section-items { padding: 14px 16px; }
+
+    /* ── CHECK ITEM ── */
+    .check-item {
+      background: white; border: 1.5px solid #DDD;
+      border-radius: 10px; margin-bottom: 8px;
+      transition: all 0.2s; overflow: hidden;
+    }
+    .check-item.checked { background: #F0FFF4; border-color: #82E0AA; }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 14px; cursor: pointer;
+    }
+    .checkbox {
+      width: 22px; height: 22px; border-radius: 6px;
+      border: 2px solid #BBBBBB; background: white;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px; transition: all 0.2s;
+    }
+    .check-item.checked .checkbox {
+      background: #1E6F4A; border-color: #1E6F4A;
+    }
+    .checkmark { color: white; font-size: 13px; font-weight: 900; display: none; }
+    .check-item.checked .checkmark { display: block; }
+    .check-text {
+      flex: 1; font-weight: 600; font-size: 14px;
+      color: #1A1A1A; line-height: 1.4;
+    }
+    .check-item.checked .check-text { color: #666; text-decoration: line-through; }
+    .expand-btn {
+      background: none; border: none; cursor: pointer;
+      font-size: 16px; color: #666; padding: 0 2px;
+      flex-shrink: 0; font-family: inherit;
+    }
+    .check-detail {
+      padding: 0 14px 14px 46px; display: none;
+    }
+    .check-detail.open { display: block; }
+    .check-note { font-size: 13px; color: #333; line-height: 1.6; margin-bottom: 8px; }
+    .check-tip {
+      background: #FFFBEA; border: 1px solid #C9A84C;
+      border-radius: 7px; padding: 8px 12px;
+      font-size: 12px; color: #5C4A00; line-height: 1.5;
+    }
+
+    /* ── COMPLETION BANNER ── */
+    #completion-banner {
+      background: linear-gradient(135deg, #0A2342 0%, #1A3A6B 100%);
+      border-radius: 16px; padding: 28px 24px;
+      margin-bottom: 24px; text-align: center;
+      border: 2px solid #C9A84C;
+      box-shadow: 0 4px 20px rgba(10,35,66,0.25);
+      display: none;
+    }
+    #completion-banner.visible { display: block; }
+    .banner-emoji { font-size: 40px; margin-bottom: 10px; }
+    .banner-title { color: #C9A84C; font-weight: 900; font-size: 18px; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .banner-msg { color: rgba(255,255,255,0.85); font-size: 13px; line-height: 1.6; margin-bottom: 20px; }
+    .banner-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 12px; padding: 16px 20px;
+      display: inline-block; min-width: 260px;
+    }
+    .banner-name { color: #C9A84C; font-weight: 800; font-size: 15px; margin-bottom: 10px; }
+    .banner-role {
+      color: rgba(255,255,255,0.7); font-size: 11px;
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .banner-phone {
+      display: block; background: #C9A84C; color: #0A2342;
+      border-radius: 8px; padding: 10px 0; font-weight: 800;
+      font-size: 15px; text-decoration: none; margin-bottom: 8px;
+      letter-spacing: 0.3px; text-align: center;
+    }
+    .banner-email {
+      display: block; background: rgba(255,255,255,0.1); color: white;
+      border-radius: 8px; padding: 10px 0; font-weight: 600;
+      font-size: 13px; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2); text-align: center;
+    }
+
+    /* ── FOOTER ── */
+    #app-footer {
+      text-align: center; color: #666; font-size: 11px; line-height: 1.8;
+      padding: 14px 16px; background: white; border-radius: 10px;
+      border: 1px solid #E0E0E0; margin-top: 0;
+    }
+    #app-footer .sources { color: #999; margin-top: 4px; }
+
+    @media (max-width: 480px) {
+      #loan-cards { grid-template-columns: 1fr; }
+      .header-title { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="app-header">
+  <div class="header-eyebrow">JB Goodwin Realtors · Central Texas I-35 Corridor</div>
+  <h1 class="header-title">Buyer Eligibility Checklist</h1>
+  <p class="header-sub">Follow these steps to get mortgage-ready — Conventional, FHA, or VA.</p>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Overall Progress</span>
+      <span id="overall-label">0 / 25 steps · 0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-bar" id="overall-bar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div id="tab-bar">
+  <button class="tab-btn active" data-tab="all">All Steps</button>
+  <button class="tab-btn" data-tab="universal">🏛️ Foundation</button>
+  <button class="tab-btn" data-tab="fha">🏠 FHA Loan</button>
+  <button class="tab-btn" data-tab="va">⭐ VA Loan</button>
+  <button class="reset-btn" id="reset-btn">↺ Reset</button>
+</div>
+
+<!-- MAIN -->
+<div id="content">
+
+  <!-- COMPLETION BANNER -->
+  <div id="completion-banner">
+    <div class="banner-emoji">🎉</div>
+    <div class="banner-title">You're Checklist-Ready!</div>
+    <div class="banner-msg" id="banner-msg">You've completed all your eligibility steps. The next move is talking to a REALTOR® who knows this market. Let's get you into a home.</div>
+    <div class="banner-card">
+      <div class="banner-name">Josefina Steht</div>
+      <div class="banner-role">REALTOR® · JB Goodwin Realtors</div>
+      <a class="banner-phone" href="tel:2545415435">📞 (254) 541-5435</a>
+      <a class="banner-email" href="mailto:josefinasteht@jbgoodwin.com">✉️ josefinasteht@jbgoodwin.com</a>
+    </div>
+  </div>
+
+  <!-- LOAN CARDS (all tab only) -->
+  <div id="loan-cards">
+    <div class="loan-card" style="background:#5B5EA6">
+      <div class="loan-card-label">Conventional</div>
+      <div class="loan-card-min">620+ score</div>
+      <div class="loan-card-down">3–20% down</div>
+    </div>
+    <div class="loan-card" style="background:#1E6F4A">
+      <div class="loan-card-label">FHA Loan</div>
+      <div class="loan-card-min">500–580+ score</div>
+      <div class="loan-card-down">3.5–10% down</div>
+    </div>
+    <div class="loan-card" style="background:#0A2342">
+      <div class="loan-card-label">VA Loan</div>
+      <div class="loan-card-min">No min (aim 580+)</div>
+      <div class="loan-card-down">$0 down!</div>
+    </div>
+  </div>
+
+  <!-- SECTIONS rendered by JS -->
+  <div id="sections"></div>
+
+  <!-- FOOTER -->
+  <div id="app-footer">
+    <strong>Josefina Steht | REALTOR® | JB Goodwin Realtors</strong><br />
+    Temple · Belton · Salado · Killeen · Jarrell · Georgetown · Round Rock
+    <div class="sources">
+      This checklist is for educational purposes only and does not constitute financial or legal advice.<br />
+      Sources: U.S. Department of Housing and Urban Development — hud.gov · U.S. Department of Veterans Affairs — va.gov ·
+      Consumer Financial Protection Bureau — consumerfinance.gov · Federal Housing Finance Agency — fhfa.gov ·
+      AnnualCreditReport.com · Fannie Mae Selling Guide — fanniemae.com
+    </div>
+  </div>
+</div>
+
+<script>
+const NAVY  = "#0A2342";
+const GOLD  = "#C9A84C";
+const GREEN = "#1E6F4A";
+
+const ALL_SECTIONS = [
+  {
+    id: "universal", label: "Foundation Steps", color: NAVY, accent: GOLD, bg: "#EEF2FF",
+    icon: "🏛️", description: "These apply to ALL loan types — start here before anything else.",
+    items: [
+      { id:"u1", text:"Verify 2-year employment history",
+        note:"Collect W-2s or tax returns for the last 2 years. Self-employed? You need 2 years of personal AND business returns.",
+        tip:"Job changes within the same field are usually OK. Industry switches are a red flag for lenders." },
+      { id:"u2", text:"Pull your free credit reports",
+        note:"Visit AnnualCreditReport.com — pull all 3 bureaus (Equifax, Experian, TransUnion).",
+        tip:"Look for errors, old collections, or duplicate accounts. Dispute anything inaccurate ASAP." },
+      { id:"u3", text:"Know your credit score",
+        note:"Conventional: 620+ · FHA (3.5% down): 580+ · FHA (10% down): 500+ · VA: no official min, but aim for 580+.",
+        tip:"Use Credit Karma or your bank's free score tool. Remember: the lender will pull their own score." },
+      { id:"u4", text:"Calculate your Debt-to-Income ratio (DTI)",
+        note:"Add all monthly debt payments ÷ gross monthly income. Most lenders cap at 43%.",
+        tip:"Pay down credit cards before applying — even small balances can push your DTI over the limit." },
+      { id:"u5", text:"Stop opening new credit accounts",
+        note:"No new credit cards, car loans, or store cards for at least 3-6 months before applying.",
+        tip:"Each new inquiry can drop your score 5-10 points and new debt raises your DTI." },
+      { id:"u6", text:"Save for down payment AND closing costs",
+        note:"Closing costs run 2-5% of purchase price on top of your down payment. Budget for both.",
+        tip:"In Central Texas, a $300k home may need $10,500-$15,000 in closing costs alone." },
+      { id:"u7", text:"Build 2-3 months of reserves",
+        note:"Lenders want to see 2-3 months of mortgage payments in savings AFTER closing.",
+        tip:"Reserves show lenders you can handle payments even if income temporarily drops." },
+      { id:"u8", text:"Gather your documents",
+        note:"You'll need: 2 yrs W-2s / tax returns · 30-day pay stubs · 2-3 months bank statements · Photo ID · Social Security number.",
+        tip:"Set up a folder (physical or digital) right now. Having these ready cuts your closing time significantly." },
+    ]
+  },
+  {
+    id: "fha", label: "FHA Loan Steps", color: GREEN, accent: "#27AE60", bg: "#EEF7F1",
+    icon: "🏠", description: "Best for first-time buyers and those rebuilding credit. 3.5% down with 580+ credit.",
+    items: [
+      { id:"f1", text:"Confirm your credit score is 580+ (for 3.5% down)",
+        note:"If 500-579, you can still qualify but must put 10% down. Below 500 is not eligible.",
+        tip:"Even a few months of on-time payments can push a 570 score over 580." },
+      { id:"f2", text:"Confirm property will be your primary residence",
+        note:"FHA loans are only for homes you personally live in. No investment properties or vacation homes.",
+        tip:"You must move in within 60 days of closing." },
+      { id:"f3", text:"Find an FHA-approved lender",
+        note:"Most banks, credit unions, and mortgage companies are FHA-approved. I can refer you to trusted lenders.",
+        tip:"Compare at least 3 lenders — even a 0.25% rate difference saves thousands over the life of the loan." },
+      { id:"f4", text:"Budget for Mortgage Insurance Premium (MIP)",
+        note:"FHA requires upfront MIP of 1.75% of the loan (can be rolled in) + annual MIP of ~0.55% per year.",
+        tip:"MIP stays for the life of the loan if your down payment is under 10%. Factor this into your monthly payment budget." },
+      { id:"f5", text:"Understand FHA loan limits in your area",
+        note:"2025 FHA limit for Bell County (Temple/Killeen area): ~$498,257 for a single-family home.",
+        tip:"Most homes in Temple, Belton, and Killeen fall well within this limit." },
+      { id:"f6", text:"Get pre-approved — not just pre-qualified",
+        note:"Pre-approval involves document review and a hard credit pull. Sellers take it much more seriously.",
+        tip:"In today's Central Texas market, showing up without a pre-approval is a deal-killer." },
+      { id:"f7", text:"Be ready for FHA appraisal standards",
+        note:"The FHA appraiser checks safety, security, and soundness. Peeling paint, broken windows, and missing railings can cause issues.",
+        tip:"Ask your REALTOR® to preview the home for common FHA flags before making an offer." },
+      { id:"f8", text:"Review your Loan Estimate and close!",
+        note:"You have 3 business days to review the Loan Estimate after applying. Compare it carefully to your final Closing Disclosure.",
+        tip:"Never wire closing funds without verifying wire instructions directly with your title company by phone." },
+    ]
+  },
+  {
+    id: "va", label: "VA Loan Steps", color: "#1A3A6B", accent: "#4A7FC1", bg: "#EEF4FF",
+    icon: "⭐", description: "The #1 benefit for veterans & active duty. $0 down, no PMI, competitive rates.",
+    items: [
+      { id:"v1", text:"Confirm your VA eligibility",
+        note:"Active Duty: 90 consecutive days · Veterans: 90 days wartime / 181 days peacetime · Guard/Reserves: 6 years · Surviving spouses may also qualify.",
+        tip:"Fort Cavazos / Camp Hood service members — you almost certainly qualify. Let's verify together." },
+      { id:"v2", text:"Obtain your Certificate of Eligibility (COE)",
+        note:"Apply online at VA.gov/housing-assistance, through your lender (fastest), or by mailing VA Form 26-1880.",
+        tip:"Most lenders can pull your COE instantly through the VA's online system — it takes minutes, not weeks." },
+      { id:"v3", text:"Gather your military documents",
+        note:"Veterans: DD-214 (Member 4 copy) · Active Duty: Statement of Service signed by commanding officer · Guard/Reserves: Points statement + honorable discharge.",
+        tip:"Can't find your DD-214? Request it at milConnect.dmdc.osd.mil — allow 2-4 weeks." },
+      { id:"v4", text:"Check if your disability rating waives the funding fee",
+        note:"Veterans with a service-connected disability rating of 10% or higher pay ZERO funding fee — saving $3,000-$10,000+.",
+        tip:"This waiver applies even if you're not currently receiving disability compensation. Verify with the VA." },
+      { id:"v5", text:"Understand the VA Funding Fee",
+        note:"First use, 0% down: 2.15% of loan. Subsequent use: 3.3%. Can be rolled into the loan. Disabled vets: waived entirely.",
+        tip:"Even with the funding fee, VA loans almost always beat FHA and conventional — especially with $0 down." },
+      { id:"v6", text:"Choose a VA-experienced lender",
+        note:"Not all lenders handle VA loans efficiently. Choose one who specializes in VA — they know timelines, MPRs, and appraisal quirks.",
+        tip:"USAA, Navy Federal, Veterans United, and local lenders with VA experience are excellent starting points." },
+      { id:"v7", text:"Get your VA pre-approval",
+        note:"Your pre-approval letter should reference VA financing specifically. Some sellers need education on VA — your REALTOR® handles this.",
+        tip:"VA offers are competitive in Central Texas. Sellers who understand VA strength love them as buyers." },
+      { id:"v8", text:"Understand VA Minimum Property Requirements (MPRs)",
+        note:"The VA appraiser checks that the home is safe, sound, and sanitary. Issues like water damage, faulty electrical, or bad roofs must be resolved.",
+        tip:"In most cases, sellers pay for VA-required repairs. Your REALTOR® will negotiate this into the contract." },
+      { id:"v9", text:"Review Closing Disclosure and close with $0 down",
+        note:"Double-check all numbers match your Loan Estimate. Verify wire instructions by phone. Bring valid ID.",
+        tip:"You've earned this benefit through your service. Use it — and congratulations on your home!" },
+    ]
+  }
+];
+
+// State
+const checked = {};
+let activeTab = "all";
+
+// Helpers
+function allItems() { return ALL_SECTIONS.flatMap(s => s.items); }
+function totalDone() { return allItems().filter(i => checked[i.id]).length; }
+function totalAll()  { return allItems().length; }
+
+function updateOverallProgress() {
+  const done = totalDone(), total = totalAll();
+  const pct  = Math.round((done / total) * 100);
+  document.getElementById("overall-label").textContent = `${done} / ${total} steps · ${pct}%`;
+  document.getElementById("overall-bar").style.width = pct + "%";
+
+  // Show banner whenever ANY section is fully complete
+  const completedSections = ALL_SECTIONS.filter(s =>
+    s.items.every(i => checked[i.id])
+  );
+  const banner = document.getElementById("completion-banner");
+  if (completedSections.length > 0) {
+    // Update banner message to name which section(s) are done
+    const names = completedSections.map(s => s.label).join(" & ");
+    const allDone = completedSections.length === ALL_SECTIONS.length;
+    document.getElementById("banner-msg").textContent = allDone
+      ? "You've completed all your eligibility steps. The next move is talking to a REALTOR® who knows this market. Let's get you into a home."
+      : `You've completed the ${names} checklist — great progress! Ready to talk next steps?`;
+    banner.classList.add("visible");
+  } else {
+    banner.classList.remove("visible");
+  }
+}
+
+function updateSectionProgress(section) {
+  const done  = section.items.filter(i => checked[i.id]).length;
+  const total = section.items.length;
+  const pct   = Math.round((done / total) * 100);
+  const card  = document.getElementById("section-" + section.id);
+  if (!card) return;
+  card.querySelector(".sec-done-count").textContent = `${done} of ${total} completed`;
+  card.querySelector(".sec-done-pct").textContent   = pct + "%";
+  card.querySelector(".sec-prog-bar").style.width   = pct + "%";
+  if (done === total) card.classList.add("complete");
+  else card.classList.remove("complete");
+}
+
+function toggleItem(itemId, sectionId) {
+  checked[itemId] = !checked[itemId];
+  // update checkbox visual
+  const row = document.getElementById("item-" + itemId);
+  if (checked[itemId]) row.classList.add("checked");
+  else row.classList.remove("checked");
+  // update progress
+  const section = ALL_SECTIONS.find(s => s.id === sectionId);
+  updateSectionProgress(section);
+  updateOverallProgress();
+}
+
+function toggleDetail(itemId) {
+  const detail = document.getElementById("detail-" + itemId);
+  const btn    = document.getElementById("expand-" + itemId);
+  const open   = detail.classList.toggle("open");
+  btn.textContent = open ? "▲" : "▼";
+}
+
+function buildSections() {
+  const container = document.getElementById("sections");
+  container.innerHTML = "";
+
+  // loan cards visibility
+  document.getElementById("loan-cards").style.display =
+    activeTab === "all" ? "grid" : "none";
+
+  const sections = activeTab === "all"
+    ? ALL_SECTIONS
+    : ALL_SECTIONS.filter(s => s.id === activeTab);
+
+  sections.forEach(section => {
+    const done  = section.items.filter(i => checked[i.id]).length;
+    const total = section.items.length;
+    const pct   = Math.round((done / total) * 100);
+    const isComplete = done === total;
+
+    const itemsHTML = section.items.map(item => `
+      <div class="check-item${checked[item.id] ? " checked" : ""}" id="item-${item.id}">
+        <div class="check-row" onclick="toggleItem('${item.id}','${section.id}')">
+          <div class="checkbox">
+            <span class="checkmark">✓</span>
+          </div>
+          <div class="check-text">${item.text}</div>
+          <button class="expand-btn" id="expand-${item.id}"
+            onclick="event.stopPropagation(); toggleDetail('${item.id}')">▼</button>
+        </div>
+        <div class="check-detail" id="detail-${item.id}">
+          <div class="check-note">📋 ${item.note}</div>
+          <div class="check-tip">💡 <strong>Realtor Tip:</strong> ${item.tip}</div>
+        </div>
+      </div>
+    `).join("");
+
+    const cardHTML = `
+      <div class="section-card${isComplete ? " complete" : ""}"
+           id="section-${section.id}"
+           style="--accent:${section.accent}">
+        <div class="section-header" style="background:${section.color}">
+          <span class="section-icon">${section.icon}</span>
+          <div class="section-info">
+            <div class="section-label">${section.label}</div>
+            <div class="section-desc">${section.description}</div>
+          </div>
+          <div class="section-done-badge" style="background:${section.accent}">✓ DONE</div>
+        </div>
+        <div class="section-progress" style="background:${section.bg}">
+          <div class="sec-prog-label">
+            <span class="sec-done-count">${done} of ${total} completed</span>
+            <span class="sec-done-pct" style="color:${section.color}">${pct}%</span>
+          </div>
+          <div class="sec-prog-track">
+            <div class="sec-prog-bar" style="background:${section.color};width:${pct}%"></div>
+          </div>
+        </div>
+        <div class="section-items">${itemsHTML}</div>
+      </div>
+    `;
+    container.insertAdjacentHTML("beforeend", cardHTML);
+  });
+}
+
+// Tab switching
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeTab = btn.dataset.tab;
+    buildSections();
+  });
+});
+
+// Reset
+document.getElementById("reset-btn").addEventListener("click", () => {
+  Object.keys(checked).forEach(k => delete checked[k]);
+  buildSections();
+  updateOverallProgress();
+});
+
+// Init
+buildSections();
+updateOverallProgress();
+</script>
+</body>
+</html>
